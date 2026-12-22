@@ -55,9 +55,15 @@
         .profile-avatar-placeholder { width: 120px; height: 120px; border-radius: 50%; background: #e5e7eb; display: flex; align-items: center; justify-content: center; font-size: 40px; color: #9ca3af; border: 3px solid #f59e0b; }
         .payroll-table td input { border: none; background: transparent; text-align: right; width: 100%; padding: 4px; }
         .payroll-table td input:focus { outline: 2px solid #f59e0b; border-radius: 4px; }
-        .report-logo { max-height: 60px; margin-bottom: 8px; }
+        .report-logo { width: 88px; height: 88px; object-fit: contain; margin: 0 auto 8px; }
         .document-header { text-align: center; margin-bottom: 15px; }
-        .document-header img { max-height: 70px; display: block; margin: 0 auto 5px; }
+        .document-header img { display: block; }
+        .school-arabic { font-size: 19px; font-weight: 700; line-height: 1.5; color: #0a2e2c; }
+        .school-name { font-size: 18px; line-height: 1.25; color: #0a2e2c; }
+        .section-arabic { font-size: 16px; font-weight: 600; margin-top: 4px; color: #0a2e2c; }
+        .section-english { font-size: 13px; font-weight: 700; margin-top: 2px; color: #0a2e2c; }
+        .school-motto { font-size: 12px; font-style: italic; margin-top: 7px; color: #78350f; }
+        .school-tagline { font-size: 11px; font-weight: 600; margin-top: 3px; color: #0a2e2c; }
         .sig-canvas { border: 1px solid #ccc; background: white; width: 100%; height: 120px; }
         table.min-w-full th { text-align: left; padding: 8px; background: #f9fafb; font-weight: 600; }
         table.min-w-full td { padding: 8px; border-top: 1px solid #f1f5f9; }
@@ -1795,12 +1801,17 @@ body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #f4
 .corner.bl { bottom: 12px; left: 12px; border-right: none; border-top: none; border-bottom-left-radius: 14px; }
 .corner.br { bottom: 12px; right: 12px; border-left: none; border-top: none; border-bottom-right-radius: 14px; }
 .watermark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-25deg); font-family: 'Cinzel', serif; font-size: 130px; font-weight: 700; color: #0a2e2c; opacity: 0.035; letter-spacing: 8px; pointer-events: none; white-space: nowrap; }
-.header { display: flex; align-items: center; gap: 18px; padding-bottom: 18px; border-bottom: 2px double #0a2e2c; margin-bottom: 18px; position: relative; z-index: 2; }
-.header img { width: 82px; height: 82px; object-fit: cover; border-radius: 50%; border: 3px solid #f59e0b; padding: 4px; background: #fff; }
-.header-text { flex: 1; }
-.header-text h1 { font-family: 'Cinzel', serif; font-size: 22px; color: #0a2e2c; letter-spacing: 2px; line-height: 1.1; }
-.header-text h2 { font-size: 14px; color: #f59e0b; letter-spacing: 3px; text-transform: uppercase; margin-top: 2px; font-weight: 600; }
-.header-text .address { font-size: 11px; color: #6b7280; margin-top: 4px; }
+.header { display: flex; flex-direction: column; align-items: center; gap: 7px; padding-bottom: 18px; border-bottom: 2px double #0a2e2c; margin-bottom: 18px; position: relative; z-index: 2; text-align: center; }
+.header img { width: 88px; height: 88px; object-fit: contain; border-radius: 50%; border: 3px solid #f59e0b; padding: 4px; background: #fff; }
+.header-text { width: 100%; }
+.header-text h1 { font-family: 'Cinzel', serif; font-size: 20px; color: #0a2e2c; letter-spacing: 1.5px; line-height: 1.2; }
+.header-text .school-arabic { font-size: 20px; font-weight: 700; color: #0a2e2c; line-height: 1.5; }
+.header-text h2 { font-size: 14px; color: #0a2e2c; letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; font-weight: 700; }
+.header-text .section-arabic { font-size: 17px; color: #0a2e2c; margin-top: 5px; }
+.header-text .section-english { font-size: 13px; color: #0a2e2c; font-weight: 700; letter-spacing: 0.5px; margin-top: 2px; }
+.header-text .motto { font-size: 12px; color: #78350f; font-style: italic; margin-top: 8px; }
+.header-text .tagline { font-size: 11px; color: #0a2e2c; font-weight: 600; margin-top: 3px; }
+.header-text .address { font-size: 11px; color: #6b7280; margin-top: 7px; }
 .slip-title { background: linear-gradient(90deg, #0a2e2c 0%, #134e4a 100%); color: #fff; text-align: center; padding: 10px 0; border-radius: 10px; margin-bottom: 20px; letter-spacing: 4px; font-weight: 600; font-size: 15px; text-transform: uppercase; position: relative; z-index: 2; }
 .slip-title::before, .slip-title::after { content: '✦'; color: #f59e0b; margin: 0 12px; }
 .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 30px; background: #f9fafb; border-left: 4px solid #f59e0b; border-radius: 10px; padding: 16px 20px; margin-bottom: 20px; position: relative; z-index: 2; }
@@ -1842,7 +1853,15 @@ table tbody tr:last-child td { border-bottom: none; }
 <div class="slip-wrap"><div class="slip-inner">
 <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
 <div class="watermark">AFWA</div>
-<div class="header"><img src="logo.jpg" alt="School Logo" onerror="this.style.display='none'"><div class="header-text"><h1>AL-ISTIQAAMAH FLYING WINGS ACADEMY</h1><h2>Official Result Slip</h2><div class="address">No. 10 Federal Government Layout, Samaru, Zaria, Kaduna State | 08072550691 | 07025553245 | 08084816590</div></div></div>
+<div class="header"><img src="logo.jpg" alt="School Logo" onerror="this.style.display='none'"><div class="header-text">
+<div class="school-arabic" lang="ar" dir="rtl">أَكَادِيمِيَّةُ الِاسْتِقَامَةِ أَجْنِحَةُ التَّحْلِيقِ، نِيجِيرِيَا</div>
+<h1>AL-ISTIQAAMAH FLYING WINGS ACADEMY, NIGERIA (AFWAN)</h1>
+<div class="section-arabic" lang="ar" dir="rtl">قِسْمُ التَّعْلِيمِ الْإِسْلَامِيِّ الْمُتَكَامِلِ</div>
+<div class="section-english">INTEGRATED ISLAMIC EDUCATION SECTION (IIES)</div>
+<div class="motto">Motto: “The best of mankind are those who are most beneficial to humanity”</div>
+<div class="tagline">Giving Wings to Faith, Knowledge, Excellence, Islamic Value and Service to Humanity.</div>
+<div class="address">No. 10 Federal Government Layout, Samaru, Zaria, Kaduna State | 08072550691 | 07025553245 | 08084816590</div>
+</div></div>
 <div class="slip-title">Terminal Result Slip</div>
 <div class="meta">
 <div class="row"><span class="label">Student Name</span><span class="value">${escapeHtml(student.name)}</span></div>
@@ -1955,7 +1974,7 @@ table tbody tr:last-child td { border-bottom: none; }
                     }).sort(function(a, b) { return b.score - a.score; });
                     subjectRanks[sub.subject] = allScores.findIndex(function(sc) { return sc.id == sid; }) + 1;
                 });
-                var cardHtml = '<div class="report-card-container"><div class="document-header"><img src="logo.jpg" alt="School Logo" class="report-logo" onerror="this.style.display=\'none\'"><h3 class="text-xl font-bold">Al‑Istiqaamah Flying Wings Academy</h3><p class="text-gray-600">' + term + ' | ' + year + '</p></div><div class="grid grid-cols-2 gap-2 mb-4"><div><strong>Name:</strong> ' + escapeHtml(student.name) + '</div><div><strong>Reg No:</strong> ' + escapeHtml(student.reg_number) + '</div><div><strong>Class:</strong> ' + escapeHtml(student.academic_class) + '</div><div><strong>Days Present:</strong> <span class="editable-attendance" data-field="days_present" data-student="' + sid + '" data-term="' + term + '" data-year="' + year + '">' + (extra.days_present || 0) + '</span></div><div><strong>Overall Position:</strong> ' + overallRank + ' / ' + totalStudents + '</div></div><h4 class="font-bold mt-3">📚 Performance in subjects / الإنجاز في الدروس</h4><div class="overflow-x-auto"><table class="w-full border mt-2"><thead><tr><th>Subject</th><th>CA1</th><th>CA2</th><th>Exam</th><th>Total</th><th>Grade</th><th>Position</th><th>Remark</th></tr></thead><tbody>' + subjectsResults.map(function(sub) {
+                var cardHtml = '<div class="report-card-container"><div class="document-header"><img src="logo.jpg" alt="School Logo" class="report-logo" onerror="this.style.display=\'none\'"><div class="school-arabic" lang="ar" dir="rtl">أَكَادِيمِيَّةُ الِاسْتِقَامَةِ أَجْنِحَةُ التَّحْلِيقِ، نِيجِيرِيَا</div><h3 class="school-name">AL-ISTIQAAMAH FLYING WINGS ACADEMY, NIGERIA (AFWAN)</h3><div class="section-arabic" lang="ar" dir="rtl">قِسْمُ التَّعْلِيمِ الْإِسْلَامِيِّ الْمُتَكَامِلِ</div><div class="section-english">INTEGRATED ISLAMIC EDUCATION SECTION (IIES)</div><p class="school-motto">Motto: “The best of mankind are those who are most beneficial to humanity”</p><p class="school-tagline">Giving Wings to Faith, Knowledge, Excellence, Islamic Value and Service to Humanity.</p><p class="text-gray-600">' + term + ' | ' + year + '</p></div><div class="grid grid-cols-2 gap-2 mb-4"><div><strong>Name:</strong> ' + escapeHtml(student.name) + '</div><div><strong>Reg No:</strong> ' + escapeHtml(student.reg_number) + '</div><div><strong>Class:</strong> ' + escapeHtml(student.academic_class) + '</div><div><strong>Days Present:</strong> <span class="editable-attendance" data-field="days_present" data-student="' + sid + '" data-term="' + term + '" data-year="' + year + '">' + (extra.days_present || 0) + '</span></div><div><strong>Overall Position:</strong> ' + overallRank + ' / ' + totalStudents + '</div></div><h4 class="font-bold mt-3">📚 Performance in subjects / الإنجاز في الدروس</h4><div class="overflow-x-auto"><table class="w-full border mt-2"><thead><tr><th>Subject</th><th>CA1</th><th>CA2</th><th>Exam</th><th>Total</th><th>Grade</th><th>Position</th><th>Remark</th></tr></thead><tbody>' + subjectsResults.map(function(sub) {
                     var total = (sub.ca1 || 0) + (sub.ca2 || 0) + (sub.exam || 0);
                     var grade = total >= 80 ? 'A' : total >= 70 ? 'B' : total >= 60 ? 'C' : total >= 50 ? 'D' : 'F';
                     var remark = grade == 'A' ? 'Excellent' : grade == 'B' ? 'Good' : grade == 'C' ? 'Average' : 'Needs Improvement';
@@ -1974,7 +1993,7 @@ table tbody tr:last-child td { border-bottom: none; }
                     const content = document.getElementById('reportCardContainer').innerHTML;
                     const win = window.open('', '_blank');
                     if (!win) { showToast('Please allow pop-ups to print the report card', true); return; }
-                    win.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Report Card</title><style>body{font-family:Arial,sans-serif;padding:24px;color:#111}table{width:100%;border-collapse:collapse;margin-top:8px}th,td{border:1px solid #999;padding:6px;font-size:13px}th{background:#f3f4f6}.report-logo{max-height:70px}h3,h4{margin:6px 0}.document-header{text-align:center;margin-bottom:15px}</style></head><body>' + content + '<scr' + 'ipt>window.onload=function(){window.print();};</scr' + 'ipt></body></html>');
+                    win.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Report Card</title><style>body{font-family:Arial,sans-serif;padding:24px;color:#111}table{width:100%;border-collapse:collapse;margin-top:8px}th,td{border:1px solid #999;padding:6px;font-size:13px}th{background:#f3f4f6}.report-logo{width:88px;height:88px;object-fit:contain;margin:0 auto 8px}.document-header{text-align:center;margin-bottom:15px}.school-arabic{font-size:19px;font-weight:700;line-height:1.5;color:#0a2e2c}.school-name{font-size:18px;line-height:1.25;color:#0a2e2c}.section-arabic{font-size:16px;font-weight:600;margin-top:4px;color:#0a2e2c}.section-english{font-size:13px;font-weight:700;margin-top:2px;color:#0a2e2c}.school-motto{font-size:12px;font-style:italic;margin-top:7px;color:#78350f}.school-tagline{font-size:11px;font-weight:600;margin-top:3px;color:#0a2e2c}h3,h4{margin:6px 0}</style></head><body>' + content + '<scr' + 'ipt>window.onload=function(){window.print();};</scr' + 'ipt></body></html>');
                     win.document.close();
                 };
                 if (adminMode) document.getElementById('printResultSlipBtn').onclick = function() { openResultSignatureModal(sid, term, year); };
